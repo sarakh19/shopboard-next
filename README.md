@@ -1,5 +1,7 @@
 # ShopBoard Next
 
+[![CI](https://github.com/sarakh19/shopboard-next/actions/workflows/ci.yml/badge.svg)](https://github.com/sarakh19/shopboard-next/actions/workflows/ci.yml)
+
 ShopBoard rebuilt with **Next.js (App Router)**, **Tailwind CSS only**, and a small typed UI
 system. It keeps the same feature modules and the same API client as the React version.
 
@@ -28,8 +30,21 @@ npm run dev           # http://localhost:3000
 npm run typecheck     # generate route types + tsc
 npm run lint          # ESLint, zero warnings
 npm run format:check  # Prettier
+npm test              # Vitest unit and component tests
+npm run test:e2e      # Playwright end-to-end checkout test
 npm run build         # production build
 ```
+
+## Tests and CI
+
+| Kind      | File                                              | What it checks                                         |
+| --------- | ------------------------------------------------- | ------------------------------------------------------ |
+| Unit      | `modules/cart/cart.logic.test.ts`                 | Adding, changing and removing cart items; totals       |
+| Unit      | `modules/products/products.logic.test.ts`         | Categories, price ranges, search, filtering and sorting |
+| Component | `modules/checkout/components/CheckoutForm.test.tsx` | Form validation and submission                         |
+| E2E       | `e2e/checkout.spec.ts`                            | The full flow from product to checkout in a browser    |
+
+On every push, **GitHub Actions** runs lint, typecheck, the Vitest tests, and the production build.
 
 ## Routes
 
